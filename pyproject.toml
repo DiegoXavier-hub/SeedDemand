@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seeddemand"
+version = "0.1.0"
+description = "Demand forecasting and seed-lot allocation engine for the global vegetable-seed trade (UN Comtrade, Comex Stat, NASA POWER)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Diego Henrique Xavier" }]
+dependencies = [
+    "pandas==2.3.3",
+    "numpy==2.3.3",
+    "requests==2.34.2",
+    "scikit-learn==1.7.2",
+    "statsmodels==0.14.6",
+    "prophet==1.3.0",
+    "torch==2.8.0",
+    "pulp==3.3.2",
+    "plotly==6.6.0",
+    "duckdb==1.5.1",
+    "networkx==3.5",
+    "scipy==1.16.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "jupyter==1.1.1",
+    "nbformat==5.10.4",
+    "nbclient==0.10.4",
+    "matplotlib==3.10.7",
+    "seaborn==0.13.2",
+    "pytest==9.0.3",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+seeddemand = ["sql/*.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = [
+    "unit: testes unitários rápidos, sem I/O em dados reais",
+    "integration: testes que leem os CSVs reais de base_de_dados/",
+    "slow: testes lentos (treino de modelos)",
+]
