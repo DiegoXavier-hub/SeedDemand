@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seeddemand"
+version = "1.0.0"
+description = "Demand forecasting and seed-lot allocation for the global vegetable-seed trade."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Diego Henrique Xavier", email = "diegohenrique.mail@gmail.com" }]
+
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.26",
+    "scipy>=1.12",
+    "statsmodels>=0.14",
+    "prophet>=1.1",
+    "torch>=2.2",
+    "pulp>=2.8",
+    "plotly>=5.20",
+    "kaleido>=0.2",
+]
+
+[project.scripts]
+seeddemand = "seeddemand.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

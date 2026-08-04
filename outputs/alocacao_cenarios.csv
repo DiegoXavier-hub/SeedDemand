@@ -1,0 +1,18 @@
+lot_id,origin,market,kg,cost_usd,cenario
+UDI-safra,Uberlandia,Colômbia,10964.0,24120.800000000003,base
+UDI-safra,Uberlandia,Paraguai,20738.0,18664.2,base
+UDI-contra,Uberlandia,Estados Unidos,474.0,1801.1999999999998,base
+UDI-contra,Uberlandia,Equador,4353.0,10447.199999999999,base
+UDI-contra,Uberlandia,Colômbia,6953.0,15296.6,base
+UDI-contra,Uberlandia,Argentina,9354.0,11224.8,base
+PET-safra,Petrolina,Estados Unidos,1001.0,3423.42,base
+PET-safra,Petrolina,França,24937.0,100994.84999999999,base
+PET-contra,Petrolina,Estados Unidos,17292.0,59138.64,base
+UDI-safra,Uberlandia,Equador,4353.0,10447.199999999999,seca_uberlandia_-40
+UDI-safra,Uberlandia,Paraguai,5314.2,4782.78,seca_uberlandia_-40
+UDI-safra,Uberlandia,Argentina,9354.0,11224.8,seca_uberlandia_-40
+UDI-contra,Uberlandia,Estados Unidos,474.0,1801.1999999999998,seca_uberlandia_-40
+UDI-contra,Uberlandia,Paraguai,12206.4,10985.76,seca_uberlandia_-40
+PET-safra,Petrolina,Estados Unidos,1001.0,3423.42,seca_uberlandia_-40
+PET-safra,Petrolina,França,24937.0,100994.84999999999,seca_uberlandia_-40
+PET-contra,Petrolina,Estados Unidos,17292.0,59138.64,seca_uberlandia_-40

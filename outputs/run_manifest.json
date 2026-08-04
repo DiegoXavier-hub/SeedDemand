@@ -1,0 +1,269 @@
+{
+  "run": {
+    "started_at": "2026-08-04T01:06:08+00:00",
+    "finished_at": "2026-08-04T01:06:55+00:00",
+    "python": "3.13.7",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "packages": {
+    "pandas": "2.3.3",
+    "numpy": "2.3.3",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.6",
+    "prophet": "1.3.0",
+    "torch": "2.8.0+cu129",
+    "pulp": "3.3.2",
+    "plotly": "6.6.0"
+  },
+  "settings": {
+    "forecast": {
+      "product_code": 12099100,
+      "flow": "export",
+      "initial_train": 60,
+      "step": 3,
+      "horizon": 6,
+      "seasonal_period": 12,
+      "market_step": 6,
+      "top_markets": 6,
+      "forecast_horizon": 12,
+      "sarima_grid": [
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            12
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            12
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            12
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            12
+          ]
+        ],
+        [
+          [
+            2,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            12
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            12
+          ]
+        ]
+      ],
+      "lstm_window": 24,
+      "lstm_epochs": 250,
+      "seed": 42
+    },
+    "allocation": {
+      "price_since_year": 2022,
+      "supply_ratio": 0.92,
+      "leftover_cost_ratio": 0.3,
+      "origin_shares": [
+        [
+          "Uberlandia",
+          "UDI",
+          0.55
+        ],
+        [
+          "Petrolina",
+          "PET",
+          0.45
+        ]
+      ],
+      "window_shares": [
+        [
+          "safra",
+          0.6
+        ],
+        [
+          "contra",
+          0.4
+        ]
+      ],
+      "freight_usd_kg": {
+        "Argentina": 1.2,
+        "Paraguai": 0.9,
+        "Chile": 1.6,
+        "Colômbia": 2.2,
+        "Equador": 2.4,
+        "Estados Unidos": 3.8,
+        "França": 4.5
+      },
+      "default_freight_usd_kg": 3.0,
+      "shock_origin": "Uberlandia",
+      "shock_reduction": 0.4
+    },
+    "monitoring": {
+      "reference_end": "2019-12-01",
+      "climate_hub": "Uberlandia_MG_BR",
+      "climate_columns": [
+        "t2m_mean",
+        "precip_mm",
+        "radiation_mj_m2",
+        "rh_pct"
+      ],
+      "retrain_threshold": 1.25,
+      "retrain_consecutive": 3,
+      "rolling_origins": 3,
+      "z_service": 1.645,
+      "carrying_rate_yr": 0.25
+    }
+  },
+  "inputs": [
+    {
+      "name": "comexstat_ncm1209_brasil.csv",
+      "sha256": "7412ec66f15830431f0390429b2b6ac068ddbee1718b40cf2f3f3c7877099a43",
+      "bytes": 1262453,
+      "rows": 11511,
+      "period": "2015-01 a 2024-12"
+    },
+    {
+      "name": "nasa_power_agroclima_diario.csv",
+      "sha256": "4e3b8345ca0ef7d5b217c0453dfda3f8e02509ba4d43decb6893f73cfb110ece",
+      "bytes": 1303935,
+      "rows": 18265,
+      "period": "2015-01-01 a 2024-12-31"
+    }
+  ],
+  "steps": [
+    {
+      "step": "previsao",
+      "seconds": 46.32,
+      "outputs": [
+        "previsao_total_12m.csv",
+        "backtest_total.csv",
+        "backtest_metricas.csv",
+        "previsao_mercados_12m.csv",
+        "backtest_mercados.csv",
+        "backtest_dm_pvalores.csv"
+      ]
+    },
+    {
+      "step": "alocacao",
+      "seconds": 0.85,
+      "outputs": [
+        "alocacao_cenarios.csv",
+        "alocacao_custos.csv",
+        "demanda_prevista_kg.csv"
+      ]
+    },
+    {
+      "step": "monitoramento",
+      "seconds": 0.05,
+      "outputs": [
+        "monitoramento_drift.csv",
+        "monitoramento_vies_horizonte.csv",
+        "monitoramento_mase_movel.csv"
+      ]
+    }
+  ],
+  "metrics": {
+    "previsao": {
+      "campeao": "Prophet",
+      "modelo_do_intervalo": "Prophet",
+      "sarima_order": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          12
+        ]
+      ],
+      "origens": 19,
+      "MASE": {
+        "Prophet": 1.1327,
+        "SARIMA": 1.2233,
+        "SeasonalNaive": 1.247,
+        "LSTM": 1.4081
+      },
+      "MAE": {
+        "Prophet": 543867.42,
+        "SARIMA": 586311.23,
+        "SeasonalNaive": 598034.44,
+        "LSTM": 674653.96
+      },
+      "total_12m_usd": 23081689.62
+    },
+    "alocacao": {
+      "status_base": "Optimal",
+      "custo_proporcional_usd": 1384419.78,
+      "custo_otimo_usd": 859872.25,
+      "custo_seca_usd": 2402913.75,
+      "economia_pct": 37.89
+    },
+    "monitoramento": {
+      "modelo": "Prophet",
+      "drift_alvo": {
+        "coluna": "exportacao_usd",
+        "status": "alerta",
+        "psi": 1.151104867473956,
+        "ks_pvalue": 0.0023714114020391003
+      },
+      "retreino_disparado": true,
+      "reducao_estoque_seguranca_usd": 111674.97,
+      "economia_anual_usd": 27918.74
+    }
+  },
+  "warnings": []
+}
